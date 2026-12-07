@@ -174,6 +174,22 @@
       p.innerHTML = petalSvg(i % 4);
       layer.appendChild(p);
     }
+    var hero = document.querySelector(".hero");
+    if (hero) {
+      /* Home: inside the hero the petals sit BEHIND the headline/copy (z-index below .hero-copy) */
+      var heroLayer = layer.cloneNode(true);
+      heroLayer.classList.add("petals--hero");
+      hero.insertBefore(heroLayer, hero.firstChild);
+      /* Fixed layer takes over only after the hero has scrolled away */
+      layer.classList.add("petals--after-hero");
+      window.addEventListener(
+        "scroll",
+        function () {
+          layer.classList.toggle("is-on", window.scrollY > hero.offsetHeight - 120);
+        },
+        { passive: true }
+      );
+    }
     document.body.appendChild(layer);
   }
 
