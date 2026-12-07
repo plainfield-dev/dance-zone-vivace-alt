@@ -451,7 +451,7 @@
 
 .js-ready [data-reveal="clip"] {
   transform: scale(1.12);
-  clip-path: inset(0 100% 0 0 round 24px);
+  clip-path: inset(0 97% 0 0 round 24px);
 }
 
 .js-ready [data-reveal].is-visible {

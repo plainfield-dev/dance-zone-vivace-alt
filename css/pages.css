@@ -488,6 +488,7 @@
 }
 
 .stat-num {
+  white-space: nowrap;
   display: block;
   font-family: var(--font-en);
   font-weight: 600;
